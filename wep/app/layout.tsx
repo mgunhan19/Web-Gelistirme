@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="flex items-center gap-6">
               <Link href="/" className="hover:text-blue-500 transition">Ana Sayfa</Link>
               <Link href="/oyunlar" className="hover:text-blue-500 transition">Oyunlar</Link>
+              <Link href="/gorevler" className="hover:text-blue-500 transition">Görevler</Link>
               <Link href="/hakkinda" className="hover:text-blue-500 transition">Hakkında</Link>
               <TemaButonu />
             </div>

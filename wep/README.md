@@ -1,36 +1,98 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oyun Portalı — Web Programlama Dönem Projesi (Faz-1)
 
-## Getting Started
+**Geliştirici:** Mehmet Günhan  
+**Ders:** Web Programlama · Dijital Oyun Geliştirme Lisans Programı
 
-First, run the development server:
+Bu proje, Next.js (App Router), TypeScript ve Tailwind CSS kullanılarak geliştirilmiş, responsive ve dark mode destekli modern bir oyun tanıtım ve katalog platformudur.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📌 Proje Faz-1 Kapsamı ve Özellikleri
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Modern Mimari (Next.js App Router):**
+  - Dosya tabanlı yönlendirme ve sunucu bileşenleri (Server Components) ile hızlı sayfa render performansı.
+  - Dinamik rota yapısı: `/oyunlar/[id]` ile her oyunun özel detay sayfası.
+  - 404 hata yönetimi (`notFound()` ve `not-found.tsx`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Responsive Tasarım & Dark Mode (Tailwind CSS):**
+  - Mobile-first yaklaşımı ile mobil, tablet (`md:`) ve masaüstü (`lg:`) ekranlarla tam uyumlu ızgara düzeni (`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3`).
+  - React Context tabanlı tema sağlayıcısı (`TemaSaglayici`) ve tek tıkla açık/koyu tema geçişi sağlayan `TemaButonu`.
 
-## Learn More
+- **Veri Katmanı & Route Handlers (API Uçları):**
+  - `lib/oyunlar.ts`: Bellek içi veri yönetimi ve asenkron CRUD fonksiyonları.
+  - `GET /api/oyunlar`: Tüm oyunları listeler.
+  - `GET /api/oyunlar?tur=Aksiyon`: Kategoriye göre filtreler.
+  - `GET /api/oyunlar/[id]`: İlgili id'ye sahip oyunu döndürür, yoksa `404 Not Found` verir.
+  - `POST /api/oyunlar`: Yeni oyun ekler (`400 Bad Request` ve `201 Created` durum kodları).
 
-To learn more about Next.js, take a look at the following resources:
+- **Server Actions:**
+  - `oyunEkleEylemi`: Kullanıcı arayüzünden doğrudan sunucu tarafında çalışan ve form gönderimi sonrası `revalidatePath("/oyunlar")` ile listeyi otomatik tazeleyen form yapısı.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📁 Sayfa ve Rota Yapısı
 
-## Deploy on Vercel
+| Rota | Açıklama |
+|---|---|
+| `/` | Ana Sayfa (Karşılama ve hızlı yönlendirmeler) |
+| `/oyunlar` | Oyun Kataloğu (Responsive kart listesi + Yeni Oyun Ekle formu) |
+| `/oyunlar/[id]` | Oyun Detay Sayfası (Dinamik rota) |
+| `/hakkinda` | Proje Hakkında Sayfası |
+| `/api/oyunlar` | REST API — Oyun listeleme ve ekleme |
+| `/api/oyunlar/[id]` | REST API — Tek oyun getirme |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Kurulum ve Çalıştırma
+
+Projeyi yerel makinenizde çalıştırmak için:
+
+1. Bağımlılıkları yükleyin:
+   ```bash
+   npm install
+   ```
+
+2. Geliştirici sunucusunu başlatın:
+   ```bash
+   npm run dev
+   ```
+
+3. Tarayıcınızda [http://localhost:3000](http://localhost:3000) adresini açın.
+
+---
+
+## 🧪 API Testleri (cURL Örnekleri)
+
+- **Tüm oyunları listele:**
+  ```bash
+  curl http://localhost:3000/api/oyunlar
+  ```
+
+- **Türüne göre filtrele:**
+  ```bash
+  curl http://localhost:3000/api/oyunlar?tur=Aksiyon
+  ```
+
+- **Tek bir oyunu getir:**
+  ```bash
+  curl http://localhost:3000/api/oyunlar/2
+  ```
+
+- **Olmayan id için 404 kontrolü:**
+  ```bash
+  curl -i http://localhost:3000/api/oyunlar/99
+  ```
+
+- **Yeni oyun ekle (POST):**
+  ```bash
+  curl -i -X POST http://localhost:3000/api/oyunlar \
+    -H "Content-Type: application/json" \
+    -d '{"baslik":"Zindan Ustası","tur":"RPG","aciklama":"Zindanları keşfet."}'
+  ```
+
+- **Eksik alanla ekleme testi (400 Bad Request):**
+  ```bash
+  curl -i -X POST http://localhost:3000/api/oyunlar \
+    -H "Content-Type: application/json" \
+    -d '{"tur":"RPG"}'
+  ```
